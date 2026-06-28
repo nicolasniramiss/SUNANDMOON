@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  {{ font_css }}
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 1080px;
+    height: 1350px;
+    overflow: hidden;
+    font-family: 'Inter', Arial, sans-serif;
+    position: relative;
+  }
+
+  .bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('{{ bg_path }}');
+    background-size: cover;
+    background-position: center top;
+  }
+
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(0,0,0,0)    38%,
+      rgba(0,0,0,0.55) 58%,
+      rgba(0,0,0,0.90) 100%
+    );
+  }
+
+  /* Círculo base — reutilizado por logo e documento */
+  .circle {
+    position: absolute;
+    border-radius: 50%;
+    border: 7px solid #1A4BAF;
+    background: #fff;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+
+  .logo-circle {
+    top: 44px;
+    left: 44px;
+    width: 240px;
+    height: 240px;
+  }
+  .logo-circle img {
+    width: 92%;
+    height: 92%;
+    object-fit: contain;
+  }
+
+  .doc-circle {
+    top: 470px;
+    right: 48px;
+    width: 270px;
+    height: 270px;
+  }
+  .doc-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Bloco de texto — bottom */
+  .text-block {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 0 52px 52px 52px;
+    text-align: center;
+  }
+
+  .title {
+    font-size: 80px;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.02;
+    text-transform: uppercase;
+    letter-spacing: -1.5px;
+    text-shadow: 2px 2px 14px rgba(0,0,0,0.85);
+    font-family: 'Inter', sans-serif;
+    margin-bottom: 30px;
+    text-align: center;
+  }
+
+  .title-highlight {
+    color: #F5C518;
+  }
+  .title-highlight-vermelho {
+    color: #E63946;
+  }
+  .title-highlight-azul {
+    color: #4FB7E2;
+  }
+
+  .divider {
+    width: 100%;
+    height: 2px;
+    background: rgba(255,255,255,0.45);
+    margin-bottom: 24px;
+  }
+
+  .cta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .cta-text {
+    font-size: 30px;
+    font-weight: 400;
+    color: #ffffff;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  }
+
+  /* Botão pílula com seta */
+  .cta-pill {
+    width: 140px;
+    height: 70px;
+    border-radius: 999px;
+    border: 2px solid rgba(255,255,255,0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 34px;
+    flex-shrink: 0;
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+  }
+</style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="overlay"></div>
+
+  <div class="circle logo-circle">
+    <img src="{{ logo_path }}" alt="logo">
+  </div>
+
+  {% if documento_circle %}
+  <div class="circle doc-circle">
+    <img src="{{ documento_circle }}" alt="documento">
+  </div>
+  {% endif %}
+
+  <div class="text-block">
+    <div class="title">{{ orgao_nome_html | safe }} {{ titulo_evento_html | safe }}</div>
+    <div class="divider"></div>
+    <div class="cta-row">
+      <span class="cta-text">Deslize para ler mais</span>
+      <div class="cta-pill">→</div>
+    </div>
+  </div>
+</body>
+</html>

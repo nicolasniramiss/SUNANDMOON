@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  {{ font_css }}
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 1080px;
+    height: 1350px;
+    background: #FFFFFF;
+    font-family: 'Inter', Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 80px 40px 80px;
+  }
+
+  .logo-wrap {
+    width: 290px;
+    height: 230px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+    flex-shrink: 0;
+  }
+  .logo-wrap img { width: 100%; height: 100%; object-fit: contain; }
+
+  .titulo-azul {
+    font-size: 54px;
+    font-weight: 900;
+    color: #1A3C8F;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    line-height: 1.02;
+    font-family: 'Inter', sans-serif;
+    text-align: center;
+    margin-bottom: 14px;
+    flex-shrink: 0;
+  }
+
+  .subtitulo-preto {
+    font-size: 54px;
+    font-weight: 900;
+    color: #111111;
+    text-transform: uppercase;
+    line-height: 1.05;
+    font-family: 'Inter', sans-serif;
+    text-align: center;
+    margin-bottom: 36px;
+    flex-shrink: 0;
+  }
+
+  .texto-explicativo {
+    font-size: 28px;
+    font-weight: 500;
+    color: #111;
+    line-height: 1.4;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    text-align: center;
+    margin-bottom: 32px;
+    flex-shrink: 0;
+  }
+  .texto-explicativo strong { font-weight: 800; }
+
+  .spacer { flex: 1; }
+
+  /* Card com altura natural — não estica. O spacer após o card absorve
+     o espaço restante e empurra o CTA para o rodapé. */
+  .card {
+    width: 100%;
+    background: #E8E8E8;
+    border-radius: 28px;
+    padding: 48px 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    flex-shrink: 0;
+  }
+
+  .card-row {
+    font-size: 33px;
+    color: #111;
+    text-align: center;
+    line-height: 1.35;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  }
+
+  .card-row strong { font-weight: 800; }
+
+  /* Cápsula verde para o salário — destaque principal do card */
+  .salario-capsule {
+    display: inline-block;
+    background: #A7E869;
+    border-radius: 999px;
+    padding: 8px 28px;
+    font-weight: 800;
+    font-size: 33px;
+    color: #111;
+    line-height: 1.2;
+  }
+  .salario-capsule .valor { font-weight: 900; }
+
+  .cta-block {
+    text-align: center;
+    width: 100%;
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 2px solid #E0E0E0;
+    flex-shrink: 0;
+  }
+
+  .cta-text {
+    font-size: 30px;
+    font-weight: 700;
+    color: #111111;
+    line-height: 1.45;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  }
+  .cta-text strong { color: #1A7FD4; font-weight: 800; }
+
+  .handle {
+    font-size: 24px;
+    font-weight: 800;
+    color: #1A3C8F;
+    margin-top: 14px;
+    letter-spacing: 1px;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  }
+</style>
+</head>
+<body>
+
+  <div class="logo-wrap">
+    <img src="{{ logo_path }}" alt="logo">
+  </div>
+
+  <div class="titulo-azul">{{ titulo_azul }}</div>
+  <div class="subtitulo-preto">{{ subtitulo_preto }}</div>
+
+  {% if (show_texto is not defined or show_texto) and texto_explicativo_html %}
+  <div class="texto-explicativo">{{ texto_explicativo_html | safe }}</div>
+  {% endif %}
+
+  <div class="card">
+    {% if status %}<div class="card-row"><strong>Status:</strong> {{ status }}</div>{% endif %}
+    {% if banca %}<div class="card-row"><strong>Banca:</strong> {{ banca }}</div>{% endif %}
+    {% if vagas %}<div class="card-row"><strong>Vagas:</strong> {{ vagas }}</div>{% endif %}
+    {% if salario %}
+      <div class="card-row">
+        <span class="salario-capsule"><strong>Salário:</strong> <span class="valor">{{ salario | replace('\n', ' / ') | safe }}</span></span>
+      </div>
+    {% endif %}
+    {% if cargo %}<div class="card-row"><strong>Cargo:</strong> {{ cargo | replace('\n', '<br>') | safe }}</div>{% endif %}
+    {% if requisito %}<div class="card-row"><strong>Requisito:</strong> {{ requisito | replace('\n', '<br>') | safe }}</div>{% endif %}
+  </div>
+
+  <div class="cta-block">
+    <div class="cta-text">{{ cta_html | safe }}</div>
+    <div class="handle">@TUDOPARAFISCALECONTROLE</div>
+  </div>
+
+</body>
+</html>

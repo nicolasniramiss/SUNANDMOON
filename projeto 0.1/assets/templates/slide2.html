@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  {{ font_css }}
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 1080px;
+    height: 1350px;
+    background: #FFFFFF;
+    font-family: 'Inter', Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 56px 72px 56px 72px;
+  }
+
+  .logo-wrap {
+    width: 200px;
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+    flex-shrink: 0;
+  }
+  .logo-wrap img { width: 100%; height: 100%; object-fit: contain; }
+
+  .titulo-azul {
+    font-size: 38px;
+    font-weight: 900;
+    color: #1A3C8F;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    line-height: 1.1;
+    font-family: 'Inter', sans-serif;
+    text-align: center;
+    margin-bottom: 6px;
+    flex-shrink: 0;
+    width: 100%;
+  }
+
+  .subtitulo-preto {
+    font-size: 38px;
+    font-weight: 900;
+    color: #111111;
+    text-transform: uppercase;
+    line-height: 1.1;
+    font-family: 'Inter', sans-serif;
+    text-align: center;
+    margin-bottom: 0;
+    flex-shrink: 0;
+    width: 100%;
+  }
+
+  .texto-explicativo {
+    font-size: 26px;
+    font-weight: 500;
+    color: #111;
+    line-height: 1.45;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    text-align: center;
+    margin-top: 36px;
+    margin-bottom: 0;
+    flex-shrink: 0;
+    width: 100%;
+  }
+  .texto-explicativo strong { font-weight: 800; }
+
+  /* Card cinza — só usado quando há imagem de documento */
+  .card {
+    width: 100%;
+    background: #E8E8E8;
+    border-radius: 28px;
+    padding: 28px 32px;
+    flex: 1;
+    min-height: 0;
+    margin-top: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .card img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 10px;
+  }
+
+  /* Texto livre — altura natural, sem caixa */
+  .resumo-livre {
+    font-size: 29px;
+    font-weight: 500;
+    color: #333;
+    line-height: 1.6;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    text-align: center;
+    margin-top: 52px;
+    flex-shrink: 0;
+    width: 100%;
+  }
+
+  .spacer { flex: 1; }
+
+  .cta-block {
+    text-align: center;
+    width: 100%;
+    padding-top: 28px;
+    border-top: 2px solid #E0E0E0;
+    flex-shrink: 0;
+  }
+
+  .cta-text {
+    font-size: 25px;
+    font-weight: 700;
+    color: #111111;
+    line-height: 1.45;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  }
+  .cta-text strong { color: #1A7FD4; font-weight: 800; }
+
+  .handle {
+    font-size: 24px;
+    font-weight: 800;
+    color: #1A3C8F;
+    margin-top: 14px;
+    letter-spacing: 1px;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  }
+</style>
+</head>
+<body>
+
+  <div class="logo-wrap">
+    <img src="{{ logo_path }}" alt="logo">
+  </div>
+
+  <div class="titulo-azul">{{ titulo_azul }}</div>
+  <div class="subtitulo-preto">{{ subtitulo_preto }}</div>
+
+  {% if documento_img %}
+    {% if texto_explicativo_html %}
+    <div class="texto-explicativo">{{ texto_explicativo_html | safe }}</div>
+    {% endif %}
+    <div class="card">
+      <img src="{{ documento_img }}" alt="documento">
+    </div>
+  {% else %}
+    <div class="resumo-livre">
+      <span>{{ resumo_html | safe }}</span>
+    </div>
+  {% endif %}
+
+  {% if show_cta is not defined or show_cta %}
+  <div class="cta-block">
+    <div class="cta-text">{{ cta_html | safe }}</div>
+    <div class="handle">@TUDOPARAFISCALECONTROLE</div>
+  </div>
+  {% endif %}
+
+</body>
+</html>

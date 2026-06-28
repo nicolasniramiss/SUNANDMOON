@@ -1,0 +1,15 @@
+[Unit]
+Description=SunAndMoon — Pipeline de Ingestão de Notícias
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=nicolas
+WorkingDirectory=/home/nicolas/projetos/projeto 0.1
+ExecStart="/home/nicolas/projetos/projeto 0.1/start.sh"
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

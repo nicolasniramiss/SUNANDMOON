@@ -1,0 +1,19 @@
+services:
+  slides:
+    image: nginx:alpine
+    volumes:
+      - /home/nicolas/projetos/projeto 0.1/output:/usr/share/nginx/html/slides/output:ro
+    networks:
+      - redetp
+    deploy:
+      replicas: 1
+      labels:
+        - "traefik.enable=true"
+        - "traefik.http.routers.slides.rule=Host(`sunandmoon.infratudopara.com`) && PathPrefix(`/slides`)"
+        - "traefik.http.routers.slides.entrypoints=websecure"
+        - "traefik.http.routers.slides.tls.certresolver=letsencryptresolver"
+        - "traefik.http.services.slides.loadbalancer.server.port=80"
+
+networks:
+  redetp:
+    external: true

@@ -1,0 +1,29 @@
+services:
+  assets:
+    image: assets-server:latest
+    environment:
+      - CDN_BASE_URL=https://sunandmoon.infratudopara.com/slides
+    volumes:
+      - /home/nicolas/projetos/projeto 0.1/assets/logos:/data/logos
+      - /home/nicolas/projetos/projeto 0.1/assets/backgrounds:/data/backgrounds
+      - /home/nicolas/projetos/projeto 0.1/output:/data/output:ro
+      - /home/nicolas/projetos/projeto 0.1/.env:/data/env:ro
+      - /home/nicolas/projetos/assets-server/bot_config.json:/data/bot_config.json
+      - /home/nicolas/projetos/projeto 0.1/logo_registry.py:/data/logo_registry.py:ro
+      - /home/nicolas/projetos/projeto 0.1/background_registry.py:/data/background_registry.py:ro
+    networks:
+      - redetp
+    deploy:
+      replicas: 1
+      labels:
+        - "traefik.enable=true"
+        - "traefik.http.routers.assets.rule=Host(`sunandmoon.infratudopara.com`) && PathPrefix(`/assets`)"
+        - "traefik.http.routers.assets.entrypoints=websecure"
+        - "traefik.http.routers.assets.tls.certresolver=letsencryptresolver"
+        - "traefik.http.services.assets.loadbalancer.server.port=8000"
+        - "traefik.http.middlewares.assets-strip.stripprefix.prefixes=/assets"
+        - "traefik.http.routers.assets.middlewares=assets-strip"
+
+networks:
+  redetp:
+    external: true
